@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>عقد اتفاقية توريد وتركيب — نُخبة الواجهات</title>
-  <link id="v_favicon" rel="icon" type="image/svg+xml" href="" />
   <style>
     :root {
       --bg: #0b1120;
@@ -50,7 +49,7 @@
       font-size: 13px;
     }
     input[type="file"] { padding: 6px; font-size: 12px; }
-    textarea { min-height: 70px; resize: vertical; }
+    textarea { min-height: 76px; resize: vertical; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .check {
       display: flex;
@@ -94,7 +93,7 @@
     .btn-clear { background: #334155; color: #f8fafc; }
 
     .sheet {
-      background: #fff;
+      background: #ffffff;
       color: var(--ink);
       border-radius: 12px;
       overflow: hidden;
@@ -108,10 +107,10 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      opacity: 0.055;
+      opacity: 0.05;
       z-index: 0;
     }
-    .watermark img { width: 320px; height: 320px; object-fit: contain; }
+    .watermark .wm-box { width: 320px; height: 320px; }
     .header-bar, .sheet-body, .sheet-footer { position: relative; z-index: 1; }
 
     .header-bar {
@@ -130,14 +129,14 @@
       height: 74px;
       border-radius: 14px;
       background: rgba(255,255,255,.08);
-      border: 1.5px solid rgba(245,158,11,.55);
+      border: 1.5px solid rgba(245,158,11,.6);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
     }
-    .logo-slot img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+    .logo-slot img { width: 100%; height: 100%; object-fit: contain; padding: 6px; display: none; }
     .company-name { margin: 0; font-size: 20px; font-weight: 800; }
     .company-sub { margin: 3px 0 0; font-size: 12px; color: #e2e8f0; }
     .doc-info { text-align: left; font-size: 12px; line-height: 1.75; }
@@ -154,7 +153,7 @@
       font-size: 13px;
       line-height: 1.85;
       margin: 0 0 12px;
-      background: rgba(248,250,252,.92);
+      background: #f8fafc;
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 12px 14px;
@@ -165,10 +164,12 @@
       color: var(--brand);
       border-right: 4px solid var(--accent);
       padding-right: 8px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
-    p, li { font-size: 13px; line-height: 1.75; margin: 4px 0; }
+    p, li { font-size: 13px; line-height: 1.8; margin: 4px 0; }
     ul { margin: 6px 0 12px; padding-right: 18px; }
-    table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 12.5px; background: rgba(255,255,255,.94); }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 12.5px; background: #fff; }
     th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: right; vertical-align: top; }
     th { background: #f8fafc; color: var(--brand); }
     .party-table th { width: 24%; }
@@ -184,11 +185,13 @@
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 14px;
-      min-height: 180px;
-      background: rgba(255,255,255,.96);
+      min-height: 185px;
+      background: #fff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     .sig-title { font-weight: 800; font-size: 13.5px; color: var(--brand); }
     .sig-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -202,8 +205,8 @@
     }
     .stamp-box {
       position: relative;
-      width: 158px;
-      height: 102px;
+      width: 165px;
+      height: 104px;
       border: 2.5px solid #1d4ed8;
       border-radius: 14px;
       padding: 6px 8px;
@@ -221,7 +224,7 @@
       border-radius: 10px;
       pointer-events: none;
     }
-    .stamp-box img { width: 42px; height: 42px; object-fit: contain; }
+    .stamp-box img { width: 38px; height: 38px; object-fit: contain; display: none; }
     .stamp-txt { font-size: 10px; font-weight: 800; color: #1e3a8a; text-align: center; line-height: 1.25; margin-top: 2px; }
     .stamp-phone { font-size: 9.5px; font-weight: 700; color: #1d4ed8; margin-top: 2px; }
     .sig-line {
@@ -245,7 +248,7 @@
       color: var(--muted);
     }
     .footer-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--brand); }
-    .footer-brand img { width: 24px; height: 24px; object-fit: contain; }
+    .footer-brand img { width: 24px; height: 24px; object-fit: contain; display: none; }
 
     @media (max-width: 960px) {
       .layout { grid-template-columns: 1fr; }
@@ -254,11 +257,15 @@
       .sigs { grid-template-columns: 1fr; }
     }
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body { background: #fff; padding: 0; }
       .panel { display: none; }
       .layout { display: block; max-width: none; }
       .sheet { box-shadow: none; border-radius: 0; }
-      tr, .preamble { break-inside: avoid; page-break-inside: avoid; }
+      tr, .preamble, .sig-card { break-inside: avoid; page-break-inside: avoid; }
       @page { size: A4; margin: 9mm; }
     }
   </style>
@@ -306,7 +313,7 @@
         </div>
         <div>
           <label>التاريخ</label>
-          <input id="f_date" value="2026-12-18" />
+          <input id="f_date" value="2026-12-19" />
         </div>
       </div>
 
@@ -333,7 +340,7 @@
       </div>
 
       <label>تمهيد العقد</label>
-      <textarea id="f_preamble">بعون الله وتوفيقه، تم الاتفاق بعد قبول عرض السعر المعتمد على توريد وتركيب الأعمال الموضحة أدناه وفق المخططات والمقاسات المعتمدة بعد الرفع المساحي على الطبيعة.</textarea>
+      <textarea id="f_preamble">بعون الله وتوفيقه، تم الاتفاق بعد قبول عرض السعر المعتمد على توريد وتركيب واجهات الألمنيوم والزجاج الموضحة أدناه وفق المخططات والمقاسات المعتمدة بعد الرفع المساحي على الطبيعة، وهما بكامل الأهلية المعتبرة شرعاً ونظاماً.</textarea>
 
       <label>بنود المواصفات والمقاسات</label>
       <div class="item-editor">
@@ -342,7 +349,7 @@
       </div>
 
       <label>القيمة الإجمالية للعقد</label>
-      <input id="f_price" placeholder="مثال: 22,950 ريال سعودي شاملة الضريبة" />
+      <input id="f_price" placeholder="مثال: 22,950 ريال سعودي شاملة ضريبة القيمة المضافة 15%" />
 
       <label>شروط الدفع</label>
       <input id="f_pay" value="دفعتان: 50% عند التصنيع، و50% عند التركيب (أو حسب الاتفاق)" />
@@ -363,12 +370,12 @@
 
     <article class="sheet" id="sheet">
       <div class="watermark" id="v_watermark">
-        <img id="v_watermark_img" alt="" />
+        <div class="wm-box" id="v_wm_slot"></div>
       </div>
 
       <header class="header-bar">
         <div class="brand-block">
-          <div class="logo-slot">
+          <div class="logo-slot" id="v_logo_slot">
             <img id="v_logo_img" alt="شعار نُخبة الواجهات" />
           </div>
           <div>
@@ -378,31 +385,31 @@
         </div>
         <div class="doc-info">
           <div>رقم العقد: <strong class="ltr" id="v_no">NW-2026-001</strong></div>
-          <div>التاريخ: <strong class="ltr" id="v_date">2026-12-18</strong></div>
+          <div>التاريخ: <strong class="ltr" id="v_date">2026-12-19</strong></div>
           <div>الجوال: <strong class="ltr" id="v_phone">+966 55 604 7758</strong></div>
         </div>
       </header>
 
       <div class="sheet-body">
         <h2 class="doc-heading">عقد اتفاقية توريد وتركيب</h2>
-        <p class="preamble" id="v_preamble">بعون الله وتوفيقه، تم الاتفاق بعد قبول عرض السعر المعتمد على توريد وتركيب الأعمال الموضحة أدناه وفق المخططات والمقاسات المعتمدة بعد الرفع المساحي على الطبيعة.</p>
-        <p>إنه في يوم <strong class="ltr" id="v_date_inline">2026-12-18</strong>، تم الاتفاق في مدينة <strong id="v_city">الرياض</strong> بين كل من:</p>
+        <p class="preamble" id="v_preamble">بعون الله وتوفيقه، تم الاتفاق بعد قبول عرض السعر المعتمد على توريد وتركيب واجهات الألمنيوم والزجاج الموضحة أدناه وفق المخططات والمقاسات المعتمدة بعد الرفع المساحي على الطبيعة، وهما بكامل الأهلية المعتبرة شرعاً ونظاماً.</p>
+        <p>إنه في يوم <strong class="ltr" id="v_date_inline">2026-12-19</strong>، تم الاتفاق في مدينة <strong id="v_city">الرياض</strong> بين كل من:</p>
 
         <table class="party-table">
           <tr>
             <th>الطرف الأول</th>
             <td>
               <strong id="v_company_tbl">مؤسسة نُخبة الواجهات للألمنيوم والزجاج</strong>
-              <span id="v_cr_wrap"> — س.ت: <span class="ltr" id="v_cr">—</span></span>
-              <span id="v_vat_wrap"> — الرقم الضريبي: <span class="ltr" id="v_vat">—</span></span>
-              <div id="v_rep_wrap" style="margin-top:4px;color:#475569;">يمثلها في التوقيع: <span id="v_rep"></span></div>
+              <span id="v_cr_wrap" style="display:none;"> — س.ت: <span class="ltr" id="v_cr"></span></span>
+              <span id="v_vat_wrap" style="display:none;"> — الرقم الضريبي: <span class="ltr" id="v_vat"></span></span>
+              <div id="v_rep_wrap" style="display:none;margin-top:4px;color:#475569;">يمثلها في التوقيع: <span id="v_rep"></span></div>
             </td>
           </tr>
           <tr>
             <th>الطرف الثاني</th>
             <td>
               <strong id="v_client">يُحدد حسب بيانات العميل</strong>
-              <div id="v_client_role_wrap" style="margin-top:4px;color:#475569;"><span id="v_client_role"></span></div>
+              <div id="v_client_role_wrap" style="display:none;margin-top:4px;color:#475569;"><span id="v_client_role"></span></div>
             </td>
           </tr>
         </table>
@@ -438,7 +445,7 @@
 
         <h3>الأحكام العامة والالتزامات والضمان</h3>
         <ul>
-          <li>يلتزم الطرف الأول برفع ومراجعة المقاسات على الطبيعة واعتماد المخطط التنفيذي كتابياً قبل بدء التصنيع.</li>
+          <li>يلتزم الطرف الأول برفع ومراجعة المقاسات على الطبيعة واعتماد المخطط التنفيذي كتابياً قبل بدء التصنيع، وتكون المواد مطابقة لما جاء في عرض السعر المعتمد.</li>
           <li>يحق للطرف الأول إيقاف العمل أو تمديد مدة التنفيذ بما يتناسب مع تأخر سداد المستحقات أو عدم جاهزية الموقع.</li>
           <li>أي تعديل في المقاسات أو المواصفات بعد الاعتماد يُحتسب بملحق مالي مستقل.</li>
           <li>يبدأ الضمان من تاريخ توقيع محضر الاستلام النهائي وفق شروط العرض المعتمد، ولا يشمل سوء الاستخدام.</li>
@@ -453,16 +460,19 @@
             </div>
             <div class="sig-visuals" id="v_first_visuals">
               <div class="stamp-box" id="v_stamp_box">
-                <img id="v_stamp_logo" alt="شعار الختم" />
+                <div id="v_stamp_svg_slot"></div>
+                <img id="v_stamp_img" alt="ختم المؤسسة" />
                 <div class="stamp-txt" id="v_stamp_company">نُخبة الواجهات</div>
                 <div class="stamp-phone ltr" id="v_stamp_phone">+966 55 604 7758</div>
               </div>
-              <svg id="v_default_sig" width="112" height="72" viewBox="0 0 150 90" xmlns="http://www.w3.org/2000/svg" aria-label="توقيع معتمد">
-                <path d="M18 64 C36 22, 52 16, 56 58 C62 42, 78 38, 86 55 C102 36, 118 46, 134 38" fill="none" stroke="#0f2942" stroke-width="3.2" stroke-linecap="round"/>
-              </svg>
-              <img id="v_sig_img" alt="توقيع الطرف الأول" style="display:none;max-height:92px;max-width:128px;object-fit:contain;" />
+              <div id="v_sig_slot">
+                <svg id="v_default_sig" width="118" height="74" viewBox="0 0 150 90" xmlns="http://www.w3.org/2000/svg" aria-label="توقيع معتمد">
+                  <path d="M18 64 C36 22, 52 16, 56 58 C62 42, 78 38, 86 55 C102 36, 118 46, 134 38" fill="none" stroke="#0f2942" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+                <img id="v_sig_img" alt="توقيع الطرف الأول" style="display:none;max-height:92px;max-width:128px;object-fit:contain;" />
+              </div>
             </div>
-            <div class="sig-line">التوقيع والختم المعتمد</div>
+            <div class="sig-line">والله الموفق — التوقيع والختم المعتمد</div>
           </div>
 
           <div class="sig-card">
@@ -478,6 +488,7 @@
 
       <footer class="sheet-footer">
         <div class="footer-brand">
+          <div id="v_footer_svg_slot"></div>
           <img id="v_footer_logo" alt="" />
           <span id="v_footer_company">مؤسسة نُخبة الواجهات للألمنيوم والزجاج</span>
         </div>
@@ -487,27 +498,25 @@
   </div>
 
   <script>
-    const KEY = 'nokhbat_contract_v3';
+    const KEY = 'nokhbat_contract_v4';
     const fields = ['company','cr','vat','rep','no','date','phone','client','city','client_role','preamble','price','pay','war'];
     const defaultItems = [
       { name: 'واجهات ألمنيوم وزجاج مزدوج/سكوريت', specs: 'حسب المخطط والرفع المساحي النهائي — اللون حسب الاعتماد', qty: 'حسب المخطط' }
     ];
     let items = JSON.parse(JSON.stringify(defaultItems));
 
-    function buildDefaultLogoSvg() {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    function svgMarkup(size = 64) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="nwGold" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#fbbf24"/>
             <stop offset="100%" stop-color="#b45309"/>
           </linearGradient>
         </defs>
-        <rect x="8" y="8" width="104" height="104" rx="24" fill="#0f2942" stroke="url(#g)" stroke-width="5"/>
+        <rect x="8" y="8" width="104" height="104" rx="24" fill="#0f2942" stroke="url(#nwGold)" stroke-width="5"/>
         <path d="M30 84V36h10l26 34V36h10v48H66L40 50v34z" fill="#ffffff"/>
-        <path d="M24 26h72M24 94h72" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
-        <circle cx="60" cy="18" r="3" fill="#fbbf24"/>
+        <path d="M24 26h72M24 94h72" stroke="url(#nwGold)" stroke-width="3.5" stroke-linecap="round"/>
       </svg>`;
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
     function getState() {
@@ -532,19 +541,10 @@
     }
 
     function renderImages(st) {
-      const logoSrc = st.logo || buildDefaultLogoSvg();
-      document.getElementById('v_logo_img').src = logoSrc;
-      document.getElementById('v_footer_logo').src = logoSrc;
-      document.getElementById('v_watermark_img').src = logoSrc;
-      document.getElementById('v_favicon').href = logoSrc;
+      const logoImg = document.getElementById('v_logo_img');
+      const footerLogo = document.getElementById('v_footer_logo');
+      const footerSvg = document.getElementById('v_footer_svg_slot');
+      const wmSlot = document.getElementById('v_wm_slot');
+      const logoSlot = document.getElementById('v_logo_slot');
 
-      const showStamp = document.getElementById('f_show_stamp').checked;
-      document.getElementById('v_first_visuals').style.display = showStamp ? 'flex' : 'none';
-      document.getElementById('v_watermark').style.display = showStamp ? 'flex' : 'none';
-
-      const stampLogo = document.getElementById('v_stamp_logo');
-      stampLogo.src = st.stamp || logoSrc;
-
-      const sigImg = document.getElementById('v_sig_img');
-      const defSig = document.getElementById('v_default_sig');
-      if (st.sig) { sigImg.src = st.sig; sigImg.style.display = 'block'; defSig.style.display = 'none'; }
+      logoSlot.querySelectorAll('svg').forEach(
