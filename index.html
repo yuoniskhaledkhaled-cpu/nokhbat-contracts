@@ -1,569 +1,147 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عقد اتفاقية — مؤسسة نُخبة الواجهات</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --ink: #111827;
-      --muted: #374151;
-      --line: #9ca3af;
-      --seal: #1d4ed8;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Traditional Arabic", "Tahoma", "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-      color: #f8fafc;
-      padding: 16px;
-    }
-    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
-    .layout {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 350px 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-    .panel {
-      background: var(--panel);
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 15px;
-    }
-    .panel h2 { margin: 0 0 10px; font-size: 16px; }
-    label { display: block; font-size: 12.5px; color: #e2e8f0; margin-top: 9px; margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
-      font-size: 13px;
-    }
-    textarea { min-height: 76px; resize: vertical; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .check { display: flex; align-items: center; gap: 8px; margin-top: 9px; font-size: 12.5px; }
-    .check input { width: auto; margin: 0; }
-    .item-box { border: 1px solid #475569; border-radius: 6px; padding: 8px; margin-top: 6px; background: #0f172a; }
-    .item-row { display: grid; grid-template-columns: 1.3fr 1.2fr .7fr auto; gap: 5px; margin-bottom: 6px; }
-    .btn {
-      padding: 9px 11px;
-      border: 0;
-      border-radius: 6px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .btn-add { width: 100%; background: #334155; color: #fff; margin-top: 2px; }
-    .actions { display: flex; gap: 8px; margin-top: 13px; }
-    .actions .btn { flex: 1; }
-    .btn-print { background: #f59e0b; color: #111827; }
-    .btn-clear { background: #475569; color: #fff; }
-
-    /* ورقة العقد الرسمية على طراز عقود المصانع والشركات */
-    .paper {
-      background: #ffffff;
-      color: var(--ink);
-      padding: 28px 34px;
-      border-radius: 4px;
-      box-shadow: 0 12px 32px rgba(0,0,0,.35);
-      line-height: 1.75;
-      font-size: 15.5px;
-    }
-    .top-logo-wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-    .logo-frame {
-      width: 118px;
-      height: 118px;
-      background: #4b5563;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      flex-shrink: 0;
-    }
-    .logo-frame img { max-width: 100%; max-height: 100%; object-fit: contain; display: none; }
-    .meta-note {
-      text-align: left;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .contract-title {
-      text-align: center;
-      font-size: 20px;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 6px;
-      margin: 6px 0 16px;
-    }
-    .parties p, .section p { margin: 5px 0; }
-    .section-title {
-      font-weight: 700;
-      font-size: 16px;
-      margin: 14px 0 4px;
-      break-after: avoid;
-      page-break-after: avoid;
-    }
-    .dash-list {
-      margin: 4px 0 10px;
-      padding-right: 18px;
-      list-style: none;
-    }
-    .dash-list li { position: relative; padding-right: 14px; margin: 3px 0; }
-    .dash-list li::before { content: "- "; position: absolute; right: 0; font-weight: 700; }
-
-    .items-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 8px 0 12px;
-      font-size: 14px;
-    }
-    .items-table th, .items-table td {
-      border: 1px solid var(--line);
-      padding: 6px 8px;
-      text-align: right;
-      vertical-align: top;
-    }
-    .items-table th { background: #f3f4f6; }
-
-    .closing {
-      margin-top: 22px;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-    .wal-l-muwaffiq { text-align: center; font-weight: 700; font-size: 17px; margin-bottom: 12px; }
-    .sig-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-    .sig-col { text-align: center; }
-    .sig-heading { font-weight: 700; font-size: 16px; margin-bottom: 10px; }
-    .seal-box {
-      display: inline-block;
-      border: 4px solid var(--seal);
-      border-radius: 18px;
-      padding: 8px 18px;
-      color: var(--seal);
-      min-width: 215px;
-      background: #fff;
-    }
-    .seal-cr { font-size: 11px; font-weight: 700; letter-spacing: .5px; }
-    .seal-name { font-size: 22px; font-weight: 800; line-height: 1.2; margin: 2px 0; }
-    .seal-sub { font-size: 12px; font-weight: 700; border-top: 1.5px solid var(--seal); padding-top: 3px; }
-    .seal-img { max-height: 95px; max-width: 210px; object-fit: contain; display: none; margin: 0 auto; }
-    .sig-img { max-height: 75px; max-width: 170px; object-fit: contain; display: none; margin: 8px auto 0; }
-    .sig-line { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
-
-    @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; }
-      .paper { padding: 20px; }
-      .sig-grid { grid-template-columns: 1fr; }
-    }
-    @media print {
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { background: #fff; padding: 0; }
-      .panel { display: none; }
-      .layout { display: block; max-width: none; }
-      .paper { box-shadow: none; padding: 0; font-size: 14px; line-height: 1.55; }
-      .dash-list li, .items-table tr, .closing { break-inside: avoid; page-break-inside: avoid; }
-      .closing { margin-top: 12px; }
-      .sig-grid { grid-template-columns: 1fr 1fr !important; gap: 14px; }
-      @page { size: A4; margin: 10mm; }
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عقد اتفاقية — نُخبة الواجهات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f172a;color:#f8fafc;font-family:"Traditional Arabic",Tahoma,Arial,sans-serif;padding:12px}
+.wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:320px 1fr;gap:14px}
+.form{background:#1e293b;padding:14px;border-radius:8px;font-size:13px}
+.form label{display:block;margin:8px 0 3px;color:#e2e8f0}
+.form input,.form textarea{width:100%;padding:7px;border-radius:5px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:13px}
+.form textarea{min-height:60px}
+.btn{width:100%;padding:9px;margin-top:10px;border:0;border-radius:6px;font-weight:700;cursor:pointer;background:#f59e0b;color:#111}
+.paper{background:#fff;color:#111827;padding:28px 34px;line-height:1.75;font-size:15.5px;border-radius:4px}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.logo-box{width:110px;height:110px;background:#4b5563;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-size:11px;font-weight:700}
+.ttl{text-align:center;font-size:20px;font-weight:700;text-decoration:underline;text-underline-offset:6px;margin:6px 0 14px}
+.sec-t{font-weight:700;font-size:16px;margin:12px 0 4px}
+ul.dl{margin:2px 0 8px;padding-right:18px;list-style:none}
+ul.dl li{position:relative;padding-right:14px;margin:2px 0}
+ul.dl li::before{content:"- ";position:absolute;right:0;font-weight:700}
+.closing{margin-top:24px;break-inside:avoid;page-break-inside:avoid}
+.mwfq{text-align:center;font-weight:700;font-size:17px;margin-bottom:10px}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;align-items:start}
+.seal{display:inline-block;border:3.5px solid #1d4ed8;border-radius:14px;padding:6px 18px;color:#1d4ed8;min-width:205px;margin:8px 0}
+.seal .s1{font-size:10px;font-weight:700}
+.seal .s2{font-size:22px;font-weight:800;line-height:1.25}
+.seal .s3{font-size:11px;font-weight:700;border-top:1.5px solid #1d4ed8;padding-top:2px;margin-top:2px}
+.s-lbl{font-size:13px;color:#374151;margin-top:6px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#fff;padding:0}.form{display:none}.wrap{display:block}
+  .paper{padding:0;font-size:14px;line-height:1.55}
+  .logo-box{width:92px;height:92px}
+  .sigs{grid-template-columns:1fr 1fr!important}
+  @page{size:A4;margin:10mm}
+}
+</style>
 </head>
 <body>
-  <div class="layout">
-    <form class="panel" id="form" onsubmit="return false;">
-      <h2>إعداد العقد الرسمي</h2>
-
-      <label>شعار المؤسسة (اختياري)</label>
-      <input type="file" id="f_logo" accept="image/*" />
-
-      <label>ختم المؤسسة (اختياري)</label>
-      <input type="file" id="f_stamp" accept="image/*" />
-
-      <label>توقيع الطرف الأول (اختياري)</label>
-      <input type="file" id="f_sig" accept="image/*" />
-
-      <label>اسم المؤسسة (الطرف الأول)</label>
-      <input id="f_company" value="مؤسسة نُخبة الواجهات للألمنيوم والزجاج" />
-
-      <div class="row-2">
-        <div>
-          <label>السجل التجاري</label>
-          <input id="f_cr" placeholder="مثال: 1010XXXXXX" />
-        </div>
-        <div>
-          <label>الرقم الضريبي</label>
-          <input id="f_vat" placeholder="مثال: 3XXXXXXXXXXXX03" />
-        </div>
-      </div>
-
-      <label>الممثل النظامي للطرف الأول</label>
-      <input id="f_rep" placeholder="مثال: الأستاذ / ... بصفته المفوض بالتوقيع" />
-
-      <label>الطرف الثاني (العميل / الشركة)</label>
-      <input id="f_client" placeholder="مثال: شركة مدار الصفوة للتطوير العقاري" />
-
-      <div class="row-2">
-        <div>
-          <label>صفة / موقع الطرف الثاني</label>
-          <input id="f_client_role" placeholder="مثال: مالك المشروع السكني" />
-        </div>
-        <div>
-          <label>المدينة</label>
-          <select id="f_city">
-            <option>الرياض</option>
-            <option>جدة</option>
-            <option>الدمام</option>
-            <option>الخبر</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row-2">
-        <div>
-          <label>التاريخ / اليوم</label>
-          <input id="f_date" value="يوم السبت الموافق 2026/12/19م" />
-        </div>
-        <div>
-          <label>رقم العقد والجوال</label>
-          <input id="f_phone" value="+966 55 604 7758" />
-        </div>
-      </div>
-
-      <label>تمهيد العقد</label>
-      <textarea id="f_preamble">حيث إن الطرف الثاني يملك مشروعاً عقارياً ويرغب في توريد وتركيب واجهات الألمنيوم والزجاج من مؤسستنا، وبعد قبول عرض السعر المعتمد لتوريد وتركيب تلك الأعمال، فقد اتفق الطرفان وهما بكامل الأهلية المعتبرة شرعاً ونظاماً على هذه الاتفاقية وفق الشروط والأحكام الموضحة أدناه.</textarea>
-
-      <label>بنود الأعمال والمقاسات</label>
-      <div class="item-box">
-        <div id="items_editor"></div>
-        <button type="button" class="btn btn-add" onclick="addItem()">+ إضافة بند</button>
-      </div>
-
-      <label>قيمة العقد الإجمالية</label>
-      <input id="f_price" placeholder="مثال: القيمة الإجمالية للعقد 22,950 ريال سعودي شاملة التوريد والتركيب والضريبة" />
-
-      <label>شروط الدفع</label>
-      <input id="f_pay" value="دفعتان: 50% عند التصنيع، و50% عند التركيب (أو حسب الاتفاق المعتمد)" />
-
-      <label>مدة العقد</label>
-      <input id="f_duration" value="يتم تنفيذ وإكمال الأعمال المتفق عليها خلال 20 يوم عمل تسري من تاريخ توقيع العقد واكتمال الموقع." />
-
-      <label>الضمان والصيانة</label>
-      <textarea id="f_warranty">يضمن الطرف الأول جميع المواد والأعمال الموضحة في هذا العقد ضد عيوب التركيب والتصنيع ما لم يكن هناك سوء استخدام، وتبدأ فترة الضمان من تاريخ توقيع محضر الاستلام النهائي.</textarea>
-
-      <label class="check">
-        <input type="checkbox" id="f_remember" checked />
-        حفظ البيانات والصور تلقائياً في هذا المتصفح
-      </label>
-
-      <div class="actions">
-        <button type="button" class="btn btn-print" onclick="window.print()">طباعة / حفظ PDF</button>
-        <button type="button" class="btn btn-clear" onclick="clearSaved()">مسح المحفوظ</button>
-      </div>
-    </form>
-
-    <article class="paper" id="paper">
-      <div class="top-logo-wrap">
-        <div class="logo-frame" id="v_logo_frame">
-          <img id="v_logo_img" alt="شعار نُخبة الواجهات" />
-        </div>
-        <div class="meta-note">
-          <div><strong id="v_company_hdr">مؤسسة نُخبة الواجهات للألمنيوم والزجاج</strong></div>
-          <div>المدينة: <strong id="v_city">الرياض</strong> — التواصل: <strong class="ltr" id="v_phone">+966 55 604 7758</strong></div>
-        </div>
-      </div>
-
-      <div class="contract-title">عقد اتفاقية</div>
-
-      <div class="parties">
-        <p>بعون الله وتوفيقه وفي <strong id="v_date">يوم السبت الموافق 2026/12/19م</strong>، تم الاتفاق بين كل من:</p>
-        <ul class="dash-list">
-          <li>
-            <strong id="v_company">مؤسسة نُخبة الواجهات للألمنيوم والزجاج</strong>
-            <span id="v_cr_wrap" style="display:none;"> سجل تجاري رقم <strong class="ltr" id="v_cr"></strong></span>
-            <span id="v_vat_wrap" style="display:none;"> — رقم ضريبي <strong class="ltr" id="v_vat"></strong></span>
-            <span id="v_rep_wrap" style="display:none;"> ويمثلها في التوقيع <strong id="v_rep"></strong></span>
-            ويُشار إليه فيما بعد بـ <strong>الطرف الأول</strong>.
-          </li>
-          <li>
-            <strong id="v_client">يُحدد حسب بيانات العميل</strong>
-            <span id="v_client_role_wrap" style="display:none;"> بصفته <strong id="v_client_role"></strong></span>
-            ويُشار إليه فيما بعد بـ <strong>الطرف الثاني</strong>.
-          </li>
-        </ul>
-      </div>
-
-      <div class="section">
-        <div class="section-title">تمهيد</div>
-        <p id="v_preamble"></p>
-        <p>يقوم الطرف الأول بتوريد وتركيب ما يلي حسب المخططات والرسومات التي أُعدت واعتُمدت من قِبل الطرف الثاني:</p>
-      </div>
-
-      <div class="section">
-        <div class="section-title">نطاق العمل والمواصفات</div>
-        <table class="items-table">
-          <thead>
-            <tr>
-              <th style="width:6%;">م</th>
-              <th style="width:30%;">البند</th>
-              <th style="width:46%;">المواصفات والمقاسات واللون</th>
-              <th style="width:18%;">الكمية</th>
-            </tr>
-          </thead>
-          <tbody id="v_items_tbody"></tbody>
-        </table>
-      </div>
-
-      <div class="section">
-        <div class="section-title">قيمة العقد وشروط الدفع</div>
-        <ul class="dash-list">
-          <li id="v_price"></li>
-        </ul>
-        <div class="section-title">شروط الدفع</div>
-        <ul class="dash-list">
-          <li id="v_pay"></li>
-        </ul>
-        <div class="section-title">مدة العقد</div>
-        <ul class="dash-list">
-          <li id="v_duration"></li>
-          <li>للطرف الأول إيقاف العمل وطلب زيادة مدة العقد حسب ما يراه مناسباً في حال تخلف الطرف الثاني عن سداد المستحقات.</li>
-          <li>التزام الطرف الأول باتباع أصول الصناعة في التصنيع والتركيب وأن تكون المواد مطابقة لما جاء بعرض السعر المعتمد.</li>
-          <li>التزام الطرف الأول برفع ومراجعة المقاسات على الطبيعة قبل البدء في التصنيع.</li>
-        </ul>
-      </div>
-
-      <div class="section">
-        <div class="section-title">الضمان والصيانة</div>
-        <ul class="dash-list">
-          <li id="v_warranty"></li>
-          <li>تُطبّق الأنظمة المعمول بها في المملكة العربية السعودية عند أي خلاف.</li>
-        </ul>
-      </div>
-
-      <div class="closing">
-        <div class="wal-l-muwaffiq">والله الموفق،،</div>
-        <div class="sig-grid">
-          <div class="sig-col">
-            <div class="sig-heading">الطرف الأول</div>
-            <div id="v_seal_svg_wrap">
-              <div class="seal-box" id="v_default_seal">
-                <div class="seal-cr" id="v_seal_cr">نُخبة الواجهات</div>
-                <div class="seal-name" id="v_seal_name">نُخبة الواجهات</div>
-                <div class="seal-sub" id="v_seal_sub">للألمنيوم والزجاج</div>
-              </div>
-            </div>
-            <img id="v_stamp_img" class="seal-img" alt="ختم المؤسسة" />
-            <img id="v_sig_img" class="sig-img" alt="توقيع الطرف الأول" />
-            <svg id="v_default_sig" width="145" height="60" viewBox="0 0 160 70" style="margin-top:8px;" aria-label="توقيع معتمد">
-              <path d="M16 50 C38 14, 58 12, 62 46 C70 30, 88 28, 98 44 C116 26, 134 36, 148 28" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-            <div class="sig-line">التوقيع والختم المعتمد</div>
-          </div>
-
-          <div class="sig-col">
-            <div class="sig-heading">الطرف الثاني</div>
-            <div style="min-height:105px;"></div>
-            <div class="sig-line">التوقيع والختم</div>
-          </div>
-        </div>
-      </div>
-    </article>
+<div class="wrap">
+  <div class="form">
+    <h3 style="margin:0 0 8px">بيانات العقد</h3>
+    <label>التاريخ / اليوم</label><input id="f_dt" value="يوم السبت الموافق 2026/12/19م">
+    <label>السجل التجاري (الطرف الأول)</label><input id="f_cr" value="1010XXXXXX">
+    <label>اسم الممثل النظامي</label><input id="f_rep" placeholder="الأستاذ / ...">
+    <label>الطرف الثاني (العميل / الشركة)</label><input id="f_cl" value="شركة مدار الصفوة للتطوير والاستثمار العقاري">
+    <label>المواصفات (سطر لكل بند)</label>
+    <textarea id="f_sp">واجهات ألمنيوم وزجاج دبل سيكوريت بسماكة حسب الاعتماد.
+القطاع واللون والاكسسوارات حسب العينة المعتمدة من الطرف الثاني.
+المقاسات والكميات وفق الرفع المساحي على الطبيعة قبل التصنيع.</textarea>
+    <label>قيمة العقد الإجمالية</label><input id="f_pr" value="القيمة الإجمالية للعقد تُحدد حسب عرض السعر المعتمد شامل التوريد والتركيب والضريبة.">
+    <label>شروط الدفع</label><input id="f_py" value="دفعتان: 50% عند التصنيع و50% عند التركيب.">
+    <label>مدة العقد</label><input id="f_du" value="يتم تنفيذ وإكمال الأعمال خلال 20 يوم عمل من تاريخ توقيع العقد واكتمال الموقع.">
+    <label>الضمان</label><input id="f_wa" value="يضمن الطرف الأول جميع المنتجات والأعمال ضد عيوب الصناعة والتركيب لمدة 10 سنوات ما لم يكن هناك سوء استخدام.">
+    <button class="btn" onclick="window.print()">طباعة / حفظ PDF</button>
   </div>
 
-  <script>
-    const KEY = 'nokhbat_official_v1';
-    const fields = ['company','cr','vat','rep','client','client_role','city','date','phone','preamble','price','pay','duration','warranty'];
-    const defaultItems = [
-      { name: 'واجهات ألمنيوم وزجاج', specs: 'القطاع والسماكة واللون حسب الاعتماد والرفع المساحي على الطبيعة', qty: 'حسب المخطط' }
-    ];
-    let items = JSON.parse(JSON.stringify(defaultItems));
+  <div class="paper">
+    <div class="hdr">
+      <div class="logo-box">
+        <svg width="56" height="56" viewBox="0 0 100 100">
+          <path d="M20 82V42a30 30 0 0 1 60 0v40M30 82V42a20 20 0 0 1 40 0v40M30 58h40M50 22v60" fill="none" stroke="#fff" stroke-width="5"/>
+        </svg>
+        <div>نُخبة الواجهات</div>
+      </div>
+      <div style="text-align:left;font-size:12.5px;color:#374151">
+        <strong>مؤسسة نُخبة الواجهات للألمنيوم والزجاج</strong><br>
+        الرياض — <span dir="ltr">+966 55 604 7758</span>
+      </div>
+    </div>
 
-    function defaultLogoSvg() {
-      return `<svg width="92" height="92" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="شعار نُخبة الواجهات">
-        <rect x="14" y="14" width="92" height="92" fill="none" stroke="#f9fafb" stroke-width="5"/>
-        <path d="M35 84V36h9l26 34V36h9v48h-9L44 50v34z" fill="#f9fafb"/>
-        <line x1="28" y1="96" x2="92" y2="96" stroke="#d1d5db" stroke-width="3"/>
-      </svg>`;
-    }
+    <div class="ttl">عقد اتفاقية</div>
+    <p><strong>بعون الله وتوفيقه وفي <span id="v_dt"></span>، تم الاتفاق بين كل من:</strong></p>
+    <ul class="dl">
+      <li>مؤسسة نُخبة الواجهات للألمنيوم والزجاج سجل تجاري رقم <strong id="v_cr"></strong><span id="v_rep_w"></span> ويُشار إليه فيما بعد بـ <strong>الطرف الأول</strong>.</li>
+      <li><strong id="v_cl"></strong> بصفته مالك المشروع ويُشار إليه فيما بعد بـ <strong>الطرف الثاني</strong>.</li>
+    </ul>
 
-    function getState() {
-      try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
-    }
-    function setState(obj) {
-      if (!document.getElementById('f_remember').checked) return;
-      try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch {}
-    }
+    <div class="sec-t">تمهيد</div>
+    <p>حيث إن الطرف الثاني يملك مشروعاً سكنياً ويرغب بتركيب واجهات الألمنيوم والزجاج من مؤسستنا، وبعد قبول عرض السعر لتوريد وتركيب تلك الأعمال، اتفق الطرفان وهما بكامل الأهلية المعتبرة شرعاً ونظاماً على هذه الاتفاقية وفق الشروط والأحكام الموضحة أدناه.</p>
+    <p>يقوم الطرف الأول بتوريد وتركيب ما يلي حسب الرسومات المعتمدة من قِبل الطرف الثاني:</p>
 
-    function readFile(input, key) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => {
-        const st = getState();
-        st[key] = r.result;
-        setState(st);
-        renderImages(st);
-      };
-      r.readAsDataURL(file);
-    }
+    <div class="sec-t">المواصفات الفنية</div>
+    <ul class="dl" id="v_sp"></ul>
 
-    function renderImages(st) {
-      const frame = document.getElementById('v_logo_frame');
-      const img = document.getElementById('v_logo_img');
-      frame.querySelectorAll('svg').forEach(e => e.remove());
-      if (st.logo) {
-        img.src = st.logo;
-        img.style.display = 'block';
-      } else {
-        img.removeAttribute('src');
-        img.style.display = 'none';
-        frame.insertAdjacentHTML('afterbegin', defaultLogoSvg());
-      }
+    <div class="sec-t">قيمة العقد وشروط الدفع</div>
+    <ul class="dl"><li id="v_pr"></li></ul>
 
-      const stampImg = document.getElementById('v_stamp_img');
-      const defSeal = document.getElementById('v_default_seal');
-      if (st.stamp) {
-        stampImg.src = st.stamp;
-        stampImg.style.display = 'block';
-        defSeal.style.display = 'none';
-      } else {
-        stampImg.removeAttribute('src');
-        stampImg.style.display = 'none';
-        defSeal.style.display = 'inline-block';
-      }
+    <div class="sec-t">شروط الدفع</div>
+    <ul class="dl"><li id="v_py"></li></ul>
 
-      const sigImg = document.getElementById('v_sig_img');
-      const defSig = document.getElementById('v_default_sig');
-      if (st.sig) {
-        sigImg.src = st.sig;
-        sigImg.style.display = 'block';
-        defSig.style.display = 'none';
-      } else {
-        sigImg.removeAttribute('src');
-        sigImg.style.display = 'none';
-        defSig.style.display = 'inline-block';
-      }
-    }
+    <div class="sec-t">مدة العقد</div>
+    <ul class="dl">
+      <li id="v_du"></li>
+      <li>للطرف الأول إيقاف العمل وطلب زيادة مدة العقد في حال تخلف الطرف الثاني عن سداد المستحقات.</li>
+      <li>التزام الطرف الأول باتباع أصول الصناعة ومراجعة المقاسات على الطبيعة قبل البدء في التصنيع.</li>
+    </ul>
 
-    function renderItemsEditor() {
-      const wrap = document.getElementById('items_editor');
-      wrap.innerHTML = '';
-      items.forEach((it, i) => {
-        const row = document.createElement('div');
-        row.className = 'item-row';
-        row.innerHTML = `
-          <input placeholder="البند" value="${it.name.replace(/"/g,'&quot;')}" data-i="${i}" data-k="name" />
-          <input placeholder="المواصفة/المقاس" value="${it.specs.replace(/"/g,'&quot;')}" data-i="${i}" data-k="specs" />
-          <input placeholder="الكمية" value="${it.qty.replace(/"/g,'&quot;')}" data-i="${i}" data-k="qty" />
-          <button type="button" class="btn" style="padding:4px 7px;background:#475569;color:#fff;" onclick="removeItem(${i})">✕</button>
-        `;
-        wrap.appendChild(row);
-      });
-      wrap.querySelectorAll('input').forEach(inp => inp.addEventListener('input', e => {
-        items[e.target.dataset.i][e.target.dataset.k] = e.target.value;
-        sync();
-      }));
-    }
+    <div class="sec-t">الضمان والصيانة</div>
+    <ul class="dl">
+      <li id="v_wa"></li>
+      <li>تبدأ فترة الضمان لجميع الأعمال من تاريخ التسليم النهائي.</li>
+    </ul>
 
-    function addItem() { items.push({ name: '', specs: '', qty: '' }); renderItemsEditor(); sync(); }
-    function removeItem(i) {
-      if (items.length === 1) items = JSON.parse(JSON.stringify(defaultItems));
-      else items.splice(i, 1);
-      renderItemsEditor(); sync();
-    }
+    <div class="closing">
+      <div class="mwfq">والله الموفق،،</div>
+      <div class="sigs">
+        <div>
+          <strong>الطرف الأول</strong><br>
+          <div class="seal">
+            <div class="s1" id="v_scr">CR 1010XXXXXX</div>
+            <div class="s2">نُخبة الواجهات</div>
+            <div class="s3">للألمنيوم والزجاج</div>
+          </div><br>
+          <svg width="130" height="48" viewBox="0 0 160 65"><path d="M16 48C38 12 58 10 62 44C70 28 88 26 98 42C116 24 134 34 148 26" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="s-lbl">التوقيع والختم المعتمد</div>
+        </div>
+        <div>
+          <strong>الطرف الثاني</strong>
+          <div style="height:110px"></div>
+          <div class="s-lbl">التوقيع والختم</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-    function sync() {
-      const v = k => document.getElementById('f_' + k).value.trim();
-      const company = v('company') || 'مؤسسة نُخبة الواجهات للألمنيوم والزجاج';
-      const cr = v('cr');
-      const vat = v('vat');
-      const rep = v('rep');
-      const client = v('client') || 'يُحدد حسب بيانات العميل';
-      const role = v('client_role');
-
-      document.getElementById('v_company_hdr').textContent = company;
-      document.getElementById('v_company').textContent = company;
-      document.getElementById('v_city').textContent = v('city') || 'الرياض';
-      document.getElementById('v_phone').textContent = v('phone') || '+966 55 604 7758';
-      document.getElementById('v_date').textContent = v('date') || '—';
-
-      document.getElementById('v_cr').textContent = cr;
-      document.getElementById('v_cr_wrap').style.display = cr ? 'inline' : 'none';
-      document.getElementById('v_vat').textContent = vat;
-      document.getElementById('v_vat_wrap').style.display = vat ? 'inline' : 'none';
-      document.getElementById('v_rep').textContent = rep;
-      document.getElementById('v_rep_wrap').style.display = rep ? 'inline' : 'none';
-
-      document.getElementById('v_client').textContent = client;
-      document.getElementById('v_client_role').textContent = role;
-      document.getElementById('v_client_role_wrap').style.display = role ? 'inline' : 'none';
-
-      document.getElementById('v_preamble').textContent = v('preamble') || '—';
-      document.getElementById('v_price').textContent = v('price') || 'القيمة الإجمالية للعقد تُحدد 
-              document.getElementById('v_price').textContent = v('price') || 'القيمة الإجمالية للعقد تُحدد حسب عرض السعر المعتمد شامل التوريد والتركيب.';
-      document.getElementById('v_pay').textContent = v('pay') || '—';
-      document.getElementById('v_duration').textContent = v('duration') || '—';
-      document.getElementById('v_warranty').textContent = v('warranty') || '—';
-
-      document.getElementById('v_seal_cr').textContent = cr ? `CR ${cr}` : 'نُخبة الواجهات';
-      document.getElementById('v_seal_name').textContent = 'نُخبة الواجهات';
-      document.getElementById('v_seal_sub').textContent = 'للألمنيوم والزجاج';
-
-      const tbody = document.getElementById('v_items_tbody');
-      tbody.innerHTML = '';
-      items.forEach((it, idx) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${idx + 1}</td><td>${it.name || '—'}</td><td>${it.specs || '—'}</td><td>${it.qty || '—'}</td>`;
-        tbody.appendChild(tr);
-      });
-
-      const prev = getState();
-      const next = Object.assign({}, prev, { items });
-      fields.forEach(k => next[k] = document.getElementById('f_' + k).value);
-      setState(next);
-      renderImages(next);
-    }
-
-    function clearSaved() {
-      localStorage.removeItem(KEY);
-      items = JSON.parse(JSON.stringify(defaultItems));
-      renderItemsEditor();
-      renderImages({});
-      sync();
-    }
-
-    document.getElementById('f_logo').addEventListener('change', e => readFile(e.target, 'logo'));
-    document.getElementById('f_stamp').addEventListener('change', e => readFile(e.target, 'stamp'));
-    document.getElementById('f_sig').addEventListener('change', e => readFile(e.target, 'sig'));
-
-    (function init() {
-      const st = getState();
-      fields.forEach(k => { if (typeof st[k] === 'string') document.getElementById('f_' + k).value = st[k]; });
-      if (Array.isArray(st.items) && st.items.length) items = st.items;
-      document.querySelectorAll('#form input, #form select, #form textarea').forEach(el => {
-        if (el.type !== 'file') el.addEventListener('input', sync);
-      });
-      renderItemsEditor();
-      sync();
-    })();
-  </script>
+<script>
+const ids=['dt','cr','rep','cl','pr','py','du','wa'];
+function sync(){
+  ids.forEach(k=>{const el=document.getElementById('v_'+k);if(el)el.textContent=document.getElementById('f_'+k).value});
+  const r=document.getElementById('f_rep').value.trim();
+  document.getElementById('v_rep_w').textContent=r?' ويمثلها في التوقيع '+r:'';
+  document.getElementById('v_scr').textContent='CR '+(document.getElementById('f_cr').value.trim()||'1010XXXXXX');
+  const ul=document.getElementById('v_sp');ul.innerHTML='';
+  document.getElementById('f_sp').value.split('\n').filter(x=>x.trim()).forEach(line=>{
+    const li=document.createElement('li');li.textContent=line.trim();ul.appendChild(li);
+  });
+}
+document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',sync));
+sync();
+</script>
 </body>
 </html>
