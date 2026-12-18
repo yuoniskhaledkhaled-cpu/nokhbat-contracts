@@ -140,7 +140,7 @@
     .items-table th { background: #f3f4f6; }
 
     .closing {
-      margin-top: 28px;
+      margin-top: 22px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -179,9 +179,11 @@
       body { background: #fff; padding: 0; }
       .panel { display: none; }
       .layout { display: block; max-width: none; }
-      .paper { box-shadow: none; padding: 0; }
+      .paper { box-shadow: none; padding: 0; font-size: 14px; line-height: 1.55; }
       .dash-list li, .items-table tr, .closing { break-inside: avoid; page-break-inside: avoid; }
-      @page { size: A4; margin: 12mm; }
+      .closing { margin-top: 12px; }
+      .sig-grid { grid-template-columns: 1fr 1fr !important; gap: 14px; }
+      @page { size: A4; margin: 10mm; }
     }
   </style>
 </head>
@@ -515,9 +517,10 @@
       document.getElementById('v_client_role_wrap').style.display = role ? 'inline' : 'none';
 
       document.getElementById('v_preamble').textContent = v('preamble') || '—';
-      document.getElementById('v_price').textContent = v('price') || 'القيمة الإجمالية للعقد تُحدد حسب عرض السعر المعتمد شامل التوريد والتركيب.';
+      document.getElementById('v_price').textContent = v('price') || 'القيمة الإجمالية للعقد تُحدد 
+              document.getElementById('v_price').textContent = v('price') || 'القيمة الإجمالية للعقد تُحدد حسب عرض السعر المعتمد شامل التوريد والتركيب.';
       document.getElementById('v_pay').textContent = v('pay') || '—';
-      document.getElementById(      ('v_duration').textContent = v('duration') || '—';
+      document.getElementById('v_duration').textContent = v('duration') || '—';
       document.getElementById('v_warranty').textContent = v('warranty') || '—';
 
       document.getElementById('v_seal_cr').textContent = cr ? `CR ${cr}` : 'نُخبة الواجهات';
